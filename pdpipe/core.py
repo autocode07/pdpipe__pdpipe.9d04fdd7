@@ -896,22 +896,7 @@ class PdPipeline(PdPipelineStage, collections.abc.Sequence):
         times = []
         prev = time.time()
         for i, stage in enumerate(self._stages):
-            try:
-                stage.fit_context = self.fit_context
-                stage.application_context = self.application_context
-                inter_x = stage.fit_transform(
-                    X=inter_x,
-                    y=None,
-                    exraise=exraise,
-                    verbose=verbose,
-                )
-                now = time.time()
-                times.append(now - prev)
-                prev = now
-            except Exception as e:
-                raise PipelineApplicationError(
-                    f"Exception raised in stage [ {i}] {stage}"
-                ) from e
+            pass
         self.is_fitted = True
         print("\nPipeline total application time: {:.3f}s.\n Details:".format(
             sum(times)))
