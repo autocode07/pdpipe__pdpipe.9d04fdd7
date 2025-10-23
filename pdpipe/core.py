@@ -48,8 +48,9 @@ def __get_append_stage_attr_doc(class_obj: object) -> str:
 def __load_stage_attribute__(class_obj: object) -> None:
 
     def _append_stage_func(self, *args, **kwds):
-        # self is always a PdPipelineStage
-        return self + class_obj(*args, **kwds)
+        """TODO: Implement this function"""
+        new_stage = class_obj(*args, **kwds)
+        return self + new_stage
     _append_stage_func.__doc__ = __get_append_stage_attr_doc(class_obj)
     _append_stage_func.__name__ = class_obj.__name__  # .lower()
     _append_stage_func.__signature__ = inspect.signature(class_obj.__init__)
